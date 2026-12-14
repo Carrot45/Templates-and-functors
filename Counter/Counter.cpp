@@ -2,32 +2,33 @@
 #include <vector>
 #include <algorithm> // Для std::for_each
 
-template <typename T>
-T get_sum(const std::vector<T>& numbers)
+class Counter_3
 {
-    T sum = 0;
-    std::for_each(numbers.begin(), numbers.end(), [&sum](const T& num) {
-        if (num % 3 == 0)
-        {
-            sum += num;
-        }
-        });
-    return sum;
-}
-
-template <typename T>
-size_t get_count(const std::vector<T>& numbers)
-{
-    size_t count = 0;
-    std::for_each(numbers.begin(), numbers.end(), [&count](const T& num) {
-        if (num % 3 == 0)
-        {
-            count++;
-        }
-        });
-    return count;
-}
-
+private:
+    int counter{};
+    unsigned sum{};
+public:
+    template <typename T>
+    void operator()(const std::vector<T>& numbers)
+    {
+        std::for_each(numbers.begin(), numbers.end(), [this](const T& num)
+            {
+                if (num % 3 == 0)
+                {
+                    sum += num;
+                    ++counter;
+                }
+            });
+    }
+    unsigned get_sum()
+    {
+        return sum;
+    }
+    int get_counter()
+    {
+        return counter;
+    }
+};
 template <typename T>
 void print_vector(const std::vector<T>& vec)
 {
@@ -42,10 +43,12 @@ void print_vector(const std::vector<T>& vec)
 int main()
 {
     std::vector<int> numbers = { 4, 1, 3, 6, 25, 54 };
+    Counter_3 example;
+    example(numbers);
     std::cout << "[IN]: ";
     print_vector(numbers);
-    std::cout << "[OUT]: get_sum() = " << get_sum(numbers) << std::endl;     
-    std::cout << "[OUT]: get_count() = " << get_count(numbers) << std::endl; 
+    std::cout << "[OUT]: get_sum() = " << example.get_sum() << std::endl;     
+    std::cout << "[OUT]: get_count() = " << example.get_counter() << std::endl;
         
     return 0;
 }
